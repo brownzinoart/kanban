@@ -56,7 +56,7 @@ export default function DuplicateTaskModal({
 
       toast.success(`Task duplicated to ${selectedProducts.length} product${selectedProducts.length > 1 ? 's' : ''}`);
       onClose();
-    } catch (error) {
+    } catch {
       toast.error('Failed to duplicate task');
     } finally {
       setIsDuplicating(false);

@@ -11,7 +11,7 @@ export interface Project {
   dueDate?: string;
   assignee?: string;
   tags?: string[];
-  customFields?: Record<string, any>;
+  customFields?: Record<string, unknown>;
   isTaskOfTheDay?: boolean; // Flag to mark as featured task
   createdAt: string;
   updatedAt: string;
@@ -45,5 +45,5 @@ export interface Activity {
   description: string;
   user?: string;
   timestamp: string;
-  metadata?: Record<string, any>;
+  metadata?: Record<string, unknown>;
 }

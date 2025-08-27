@@ -1,6 +1,6 @@
 'use client';
 
-import { PRODUCTS, PRIORITY_COLORS } from '@/lib/constants/products';
+import { PRODUCTS } from '@/lib/constants/products';
 import type { Project, ProductType } from '@/types';
 import { cn } from '@/lib/utils/cn';
 

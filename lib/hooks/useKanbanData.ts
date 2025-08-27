@@ -147,14 +147,14 @@ export function useKanbanData() {
       }
     };
     initData();
-  }, []); // Empty dependency array - only run once
+  }, [setAllProjects]); // Empty dependency array - only run once
 
   const getProjectsByProduct = (product: ProductType) => {
     return allProjects.filter(project => project.product === product);
   };
 
   // Activity tracking functions
-  const addActivity = (projectId: string, type: ActivityType, description: string, metadata?: Record<string, any>) => {
+  const addActivity = (projectId: string, type: ActivityType, description: string, metadata?: Record<string, unknown>) => {
     const newActivity: Activity = {
       id: `activity-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
       projectId,

@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { X, Calendar, User, Tag, AlertCircle, Star, Trash2 } from 'lucide-react';
 import { PRODUCTS } from '@/lib/constants/products';
-import type { Project, ProductType, Activity } from '@/types';
+import type { Project, Activity } from '@/types';
 import toast from 'react-hot-toast';
 
 interface TaskDetailsModalProps {
@@ -74,7 +74,7 @@ export default function TaskDetailsModal({
 
       await onUpdate(updates);
       toast.success('Task updated successfully');
-    } catch (error) {
+    } catch {
       toast.error('Failed to update task');
     } finally {
       setIsSaving(false);
@@ -86,7 +86,7 @@ export default function TaskDetailsModal({
       await onDelete();
       toast.success('Task deleted');
       onClose();
-    } catch (error) {
+    } catch {
       toast.error('Failed to delete task');
     }
   };
@@ -95,7 +95,7 @@ export default function TaskDetailsModal({
     try {
       await onUpdate({ isTaskOfTheDay: !project.isTaskOfTheDay });
       toast.success(project.isTaskOfTheDay ? 'Removed from Task of Day' : 'Set as Task of Day');
-    } catch (error) {
+    } catch {
       toast.error('Failed to update task');
     }
   };
@@ -362,7 +362,7 @@ export default function TaskDetailsModal({
                 <h3 className="font-semibold text-warm-gray-900">Delete Task</h3>
               </div>
               <p className="text-fluid-sm text-warm-gray-600 mb-6">
-                Are you sure you want to delete "{project.title}"? This action cannot be undone.
+                Are you sure you want to delete &quot;{project.title}&quot;? This action cannot be undone.
               </p>
               <div className="flex gap-3">
                 <button

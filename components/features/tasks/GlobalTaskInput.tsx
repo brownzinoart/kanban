@@ -55,7 +55,7 @@ export default function GlobalTaskInput({
       setIsExpanded(false);
       
       toast.success('Task created successfully');
-    } catch (error) {
+    } catch {
       toast.error('Failed to create task');
     }
   };
@@ -160,7 +160,7 @@ export default function GlobalTaskInput({
               <div className="relative">
                 <select
                   value={selectedPriority}
-                  onChange={(e) => setSelectedPriority(e.target.value as any)}
+                  onChange={(e) => setSelectedPriority(e.target.value as 'low' | 'medium' | 'high' | 'urgent')}
                   className="w-full px-4 py-3 border border-warm-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent text-fluid-sm font-medium bg-white/80 backdrop-blur-sm transition-all duration-200 appearance-none cursor-pointer"
                 >
                   {priorityOptions.map((priority) => (

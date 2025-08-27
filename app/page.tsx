@@ -26,7 +26,7 @@ export default function OverviewPage() {
           <p className="text-fluid-lg text-warm-gray-600 font-medium leading-relaxed max-w-2xl mx-auto">
             Your central command center for all products and workflows.
             <span className="block mt-1 text-fluid-base text-warm-gray-500 font-normal">
-              Today's priorities and insights at a glance
+              Today&apos;s priorities and insights at a glance
             </span>
           </p>
         </div>
