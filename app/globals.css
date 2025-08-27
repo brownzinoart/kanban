@@ -119,6 +119,16 @@
     text-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
   }
   
+  /* Scrollbar utilities */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
   /* Enhanced card styles */
   .card-enhanced {
     background: rgba(255, 255, 255, 0.8);

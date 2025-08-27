@@ -1,6 +1,6 @@
 'use client';
 
-import { useKanbanData } from '@/lib/hooks/useKanbanData';
+import { useKanbanDataSync } from '@/lib/hooks/useKanbanDataSync';
 import TabNavigation from '@/components/features/tabs/TabNavigation';
 import DailyDigest from '@/components/features/overview/DailyDigest';
 import GlobalTaskInput from '@/components/features/tasks/GlobalTaskInput';
@@ -10,11 +10,23 @@ export default function OverviewPage() {
     allProjects, 
     getTodaysTasks, 
     getProjectCountsByProduct,
-    createGlobalTask 
-  } = useKanbanData();
+    createGlobalTask,
+    isLoading 
+  } = useKanbanDataSync();
   
   const todaysTasks = getTodaysTasks();
   const projectCounts = getProjectCountsByProduct();
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600 mx-auto mb-4"></div>
+          <p className="text-warm-gray-600">Loading your data...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen">

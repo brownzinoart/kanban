@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useKanbanData } from '@/lib/hooks/useKanbanData';
+import { useKanbanDataSync } from '@/lib/hooks/useKanbanDataSync';
 import { PRODUCTS } from '@/lib/constants/products';
 import TabNavigation from '@/components/features/tabs/TabNavigation';
 import KanbanBoard from '@/components/features/kanban/KanbanBoard';
@@ -23,7 +23,7 @@ export default function HedgehoxPage() {
     duplicateTask,
     allProjects,
     getActivitiesForProject
-  } = useKanbanData();
+  } = useKanbanDataSync();
   
   const [duplicateModalOpen, setDuplicateModalOpen] = useState(false);
   const [selectedProjectForDuplication, setSelectedProjectForDuplication] = useState<Project | null>(null);
